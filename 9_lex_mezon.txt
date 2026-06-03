@@ -1,0 +1,71 @@
+9_lex_mezon - finalni Qiskit QCBM W-mu-pi-mu-W nad 1D lex nizom
+========================================================================
+
+KORAK 1: lex niz (bijekcija kombinacija u 1..C(39,7))
+
+  CSV:                  /Users/4c/Desktop/GHQ/data/loto7lex_4626_k44.csv
+  Validnih lex tacaka:   4626
+  Preskoceno redova:     1
+  C(39,7):              15,380,937
+  Zadnji lex seed:       2,770,100
+
+KORAK 2: Kvantni mezon model nad lex nizom
+
+  Model:                QCBM / parametrizovano kvantno kolo
+  Loss:                 multi-MMD + 0.25*quantile + 0.12*bit-MSE
+  Recency:              exponential weights nad celom krivom
+  Qubita:               25 = 5 blokova x 5
+  Layers:               4
+  Parametara:           364
+  Conditional seed:     zadnji lex-indeks enkodovan X-gateovima
+  Mezon path:           W-mu-pi-mu-W zatvoren CRY/CRZ ciklus
+  Pion center:          srednji blok kao centralna fazna veza
+  Intra-block:          CRY lanac unutar svakog 5q bloka
+  Kandidati:            score po lex-klasteru, filter placeholder + vec izvuceno
+  SPSA iteracija:        100
+  train shots:           4096
+  final shots:           150000
+  initial loss:          0.06975441
+  final loss:            0.06676097
+  best loss:             0.02960408
+  final multi-MMD:       0.05192981
+  final quantile loss:   0.01255294
+  final bit MSE:         0.09744109
+
+Filter finalnih kandidata:
+  out-of-range shots:    112164
+  placeholder shots:     0
+  vec izvuceni shots:    1
+
+PREDIKCIJA: NEXT / 9_lex_mezon
+========================================================================
+
+Glavna kvantna prognoza:
+  sampled count:         70
+  cluster count:         2669
+  cluster score:         0.00047497
+  sampled prob:          0.00046667
+  pred. lex:             3,514,196
+  lex-region:            D3 (22.85%)
+  pred. kombinacija:     (2, 5, 7, 10, 19, 25, 32)
+  vec izvucena ranije:   NE (filtrirano)
+
+Top kvantni kandidati (cele kombinacije / lex-klasteri):
+  rang    count   cluster        score           lex  region       kombinacija                   
+  1          70      2669   0.00047497     3,514,196  D3 (22.85%)  (2, 5, 7, 10, 19, 25, 32)     
+  2          67      2666   0.00045461     3,512,148  D3 (22.83%)  (2, 5, 7, 10, 11, 34, 39)     
+  3          65      2657   0.00044101     3,511,636  D3 (22.83%)  (2, 5, 7, 9, 29, 32, 36)      
+  4          58      2669   0.00039355     3,513,684  D3 (22.84%)  (2, 5, 7, 10, 17, 18, 39)     
+  5          51      2729   0.00034619     3,495,252  D3 (22.72%)  (2, 5, 6, 17, 23, 25, 32)     
+  6          49      2161   0.00033137     2,447,188  D2 (15.91%)  (1, 12, 19, 23, 29, 30, 36)   
+  7          49      2115   0.00033127     2,463,572  D2 (16.02%)  (1, 12, 27, 29, 30, 34, 36)   
+  8          49      2111   0.00033126     2,463,060  D2 (16.01%)  (1, 12, 26, 29, 30, 31, 37)   
+  9          48      2109   0.00032450     2,465,620  D2 (16.03%)  (1, 13, 14, 15, 20, 24, 38)   
+  10         48      1800   0.00032384     7,706,452  D6 (50.10%)  (4, 7, 15, 25, 27, 29, 36)    
+  11         44      2727   0.00029867     3,495,764  D3 (22.73%)  (2, 5, 6, 17, 29, 32, 34)     
+  12         44      2669   0.00029855     3,514,324  D3 (22.85%)  (2, 5, 7, 10, 20, 22, 34)     
+
+Vreme treninga:       0:10:44 (644.2 s)
+Ukupno vreme:         0:13:32 (811.5 s)
+PNG:                  /Users/4c/Desktop/GHQ/KarlWeierstrass/9_lex_mezon.png
+
